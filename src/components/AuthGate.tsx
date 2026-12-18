@@ -19,12 +19,12 @@ const defaultTitles: Record<GateLevel, string> = {
 
 function Gate({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <div className="mx-auto max-w-lg rounded-xl border bg-card p-6 text-center">
-      <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
+    <div className="apple-card mx-auto mt-4 max-w-lg rounded-2xl p-6 text-center sm:p-8">
+      <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
         {icon}
       </div>
-      <h1 className="text-xl font-semibold">{title}</h1>
-      <div className="mt-3 space-y-4 text-sm text-muted-foreground">{children}</div>
+      <h1 className="text-xl font-semibold tracking-tight text-balance">{title}</h1>
+      <div className="mt-3 space-y-4 text-sm text-muted-foreground text-pretty">{children}</div>
     </div>
   );
 }
@@ -36,6 +36,7 @@ function SignOutButton() {
   return (
     <Button
       variant="outline"
+      className="h-11"
       onClick={async () => {
         await signOut();
         void navigate({ to: "/history" });
@@ -65,7 +66,7 @@ export function AuthGate({
 
   if (isLoading) {
     return (
-      <Gate icon={<Loader2 className="h-5 w-5 animate-spin" />} title="Checking your account…">
+      <Gate icon={<Loader2 className="size-5 animate-spin" />} title="Checking your account…">
         <p>Please wait a moment.</p>
       </Gate>
     );
@@ -73,15 +74,15 @@ export function AuthGate({
 
   if (!user) {
     return (
-      <Gate icon={<LockKeyhole className="h-5 w-5" />} title={title ?? defaultTitles[level]}>
+      <Gate icon={<LockKeyhole className="size-5" />} title={title ?? defaultTitles[level]}>
         <p>Bill history is public. Everything else needs an account.</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button asChild>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <Button asChild className="h-11 px-5">
             <Link to="/login" onClick={rememberRedirect}>
               Log in
             </Link>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="h-11 px-5">
             <Link to="/signup" onClick={rememberRedirect}>
               Create an account
             </Link>
@@ -98,14 +99,16 @@ export function AuthGate({
 
   if (profileError) {
     return (
-      <Gate icon={<ShieldX className="h-5 w-5" />} title="Account setup is incomplete">
+      <Gate icon={<ShieldX className="size-5" />} title="Account setup is incomplete">
         <p>
           The account profile could not be loaded. If this app was just installed, run the account
           approval database migration in Supabase, then try again.
         </p>
         <p className="break-words text-xs opacity-70">{profileError.message}</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button onClick={() => void refreshProfile()}>Try again</Button>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <Button className="h-11" onClick={() => void refreshProfile()}>
+            Try again
+          </Button>
           <SignOutButton />
         </div>
       </Gate>
@@ -114,7 +117,7 @@ export function AuthGate({
 
   if (!profile) {
     return (
-      <Gate icon={<ShieldX className="h-5 w-5" />} title="Profile not found">
+      <Gate icon={<ShieldX className="size-5" />} title="Profile not found">
         <p>
           Your login works, but no account profile was created. Ask the owner to check the database
           trigger, then sign in again.
@@ -126,13 +129,13 @@ export function AuthGate({
 
   if (profile.status === "rejected") {
     return (
-      <Gate icon={<ShieldX className="h-5 w-5" />} title="Account access denied">
+      <Gate icon={<ShieldX className="size-5" />} title="Account access denied">
         <p>
           This account was not approved by the house owner. Contact the owner if you think this was
           a mistake.
         </p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button asChild variant="outline">
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <Button asChild variant="outline" className="h-11">
             <Link to="/history">View bill history</Link>
           </Button>
           <SignOutButton />
@@ -143,13 +146,13 @@ export function AuthGate({
 
   if (level !== "signedIn" && profile.status === "pending") {
     return (
-      <Gate icon={<Clock3 className="h-5 w-5" />} title="Waiting for owner approval">
+      <Gate icon={<Clock3 className="size-5" />} title="Waiting for owner approval">
         <p>
           <span className="font-medium text-foreground">{profile.email}</span> is waiting for the
           house owner to approve it. You can browse the public bill history while you wait.
         </p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button asChild variant="outline">
+        <div className="flex flex-wrap justify-center gap-2.5">
+          <Button asChild variant="outline" className="h-11">
             <Link to="/history">View bill history</Link>
           </Button>
           <SignOutButton />
@@ -160,9 +163,9 @@ export function AuthGate({
 
   if (level === "owner" && !isOwner) {
     return (
-      <Gate icon={<LockKeyhole className="h-5 w-5" />} title="Owner access required">
+      <Gate icon={<LockKeyhole className="size-5" />} title="Owner access required">
         <p>Only the house owner can open this page.</p>
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" className="h-11">
           <Link to="/dashboard">Back to dashboard</Link>
         </Button>
       </Gate>
@@ -171,9 +174,9 @@ export function AuthGate({
 
   if (level === "approved" && !isApproved) {
     return (
-      <Gate icon={<LockKeyhole className="h-5 w-5" />} title="Approval required">
+      <Gate icon={<LockKeyhole className="size-5" />} title="Approval required">
         <p>Your account is not approved for this action yet.</p>
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" className="h-11">
           <Link to="/dashboard">Back to dashboard</Link>
         </Button>
       </Gate>

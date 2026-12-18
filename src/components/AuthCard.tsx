@@ -14,17 +14,25 @@ export function AuthCard({
   footer?: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4 py-8 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-6 flex items-center justify-center gap-2 font-bold text-primary">
-          <Home className="h-5 w-5" /> House Bill Tracker
+        <Link
+          to="/history"
+          className="apple-press mb-6 flex items-center justify-center gap-2.5 font-semibold tracking-tight text-foreground"
+        >
+          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
+            <Home className="size-4" />
+          </span>
+          <span className="text-base">House Bill Tracker</span>
         </Link>
-        <div className="rounded-xl border bg-card p-6 shadow-sm">
-          <h1 className="text-2xl font-bold">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+        <div className="apple-card rounded-2xl p-6 sm:p-7">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-balance">{title}</h1>
+          {subtitle && (
+            <p className="mt-1.5 text-sm text-muted-foreground text-pretty">{subtitle}</p>
+          )}
           <div className="mt-6">{children}</div>
         </div>
-        <div className="mt-4 text-center text-sm text-muted-foreground">
+        <div className="mt-5 text-center text-sm text-muted-foreground">
           {footer ?? (
             <Link to="/history" className="underline underline-offset-4 hover:text-foreground">
               View public bill history

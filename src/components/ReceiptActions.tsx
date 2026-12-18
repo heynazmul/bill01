@@ -33,18 +33,27 @@ export function ReceiptView({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4">
       <div className="no-print flex flex-wrap gap-2">
-        <Button variant="outline" onClick={download} disabled={busy}>
-          <Download className="mr-2 h-4 w-4" />
+        <Button
+          variant="outline"
+          className="h-11 flex-1 sm:flex-none"
+          onClick={download}
+          disabled={busy}
+        >
+          <Download className="size-4" />
           {busy ? "তৈরি হচ্ছে…" : "পিডিএফ ডাউনলোড"}
         </Button>
-        <Button variant="outline" onClick={() => window.print()}>
-          <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
+        <Button
+          variant="outline"
+          className="h-11 flex-1 sm:flex-none"
+          onClick={() => window.print()}
+        >
+          <Printer className="size-4" /> প্রিন্ট করুন
         </Button>
         {extra}
       </div>
-      <div className="rounded-xl border shadow-sm print:border-0 print:shadow-none">
+      <div className="apple-card overflow-x-auto rounded-2xl print:overflow-visible print:rounded-none print:border-0 print:shadow-none">
         <Receipt ref={ref} data={data} tenantName={tenantName} address={address} />
       </div>
     </div>

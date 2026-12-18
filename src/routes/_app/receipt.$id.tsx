@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { AuthGate } from "@/components/AuthGate";
 import { ReceiptView } from "@/components/ReceiptActions";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_app/receipt/$id")({
   head: () => ({
@@ -40,7 +41,14 @@ function ReceiptContent({ id }: { id: string }) {
   const { isApproved } = useAuth();
   const bill = useQuery({ queryKey: ["bill", id], queryFn: () => fetchBill(id) });
   const settings = useQuery({ queryKey: ["settings"], queryFn: fetchSettings });
-  if (bill.isLoading) return <p className="text-muted-foreground">Loading…</p>;
+  if (bill.isLoading) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4">
+        <Skeleton className="h-11 w-64 rounded-xl" />
+        <Skeleton className="h-[520px] w-full rounded-2xl" />
+      </div>
+    );
+  }
   if (!bill.data) return <p className="text-destructive">Bill not found.</p>;
   return (
     <ReceiptView
@@ -49,9 +57,9 @@ function ReceiptContent({ id }: { id: string }) {
       address={settings.data?.address ?? ""}
       extra={
         isApproved ? (
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="h-11 flex-1 sm:flex-none">
             <Link to="/bills/$id/edit" params={{ id }}>
-              <Pencil className="mr-2 h-4 w-4" /> সম্পাদনা
+              <Pencil className="size-4" /> সম্পাদনা
             </Link>
           </Button>
         ) : null

@@ -23,8 +23,15 @@ export const Route = createFileRoute("/_app/bills/new")({
   }),
   component: () => (
     <AuthGate level="approved">
-      <div className="space-y-6">
-        <h1 className="text-2xl font-bold">Add Monthly Bill</h1>
+      <div className="space-y-5 sm:space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-[34px]">
+            Add Monthly Bill
+          </h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Enter meter readings and payments to calculate and save the monthly receipt.
+          </p>
+        </div>
         <BillForm />
       </div>
     </AuthGate>

@@ -2,12 +2,15 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AuthCard } from "@/components/AuthCard";
+import { GoogleButton, OrDivider } from "@/components/GoogleButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { validateNewPassword } from "@/lib/password";
 import { accountStatusLabel } from "@/lib/permissions";
+import { takePostLoginRedirect } from "@/lib/redirect";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -41,9 +44,8 @@ function LoginPage() {
     if (error) return void toast.error(error.message);
 
     toast.success("Signed in");
-    const target = sessionStorage.getItem("postLoginRedirect");
-    sessionStorage.removeItem("postLoginRedirect");
-    if (target?.startsWith("/")) {
+    const target = takePostLoginRedirect();
+    if (target !== "/dashboard") {
       window.location.assign(target);
     } else {
       void navigate({ to: "/dashboard" });
@@ -138,7 +140,15 @@ function LoginPage() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+            <Link
+              to="/forgot-password"
+              className="text-xs font-medium text-primary hover:underline underline-offset-4"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <Input
             id="password"
             type="password"

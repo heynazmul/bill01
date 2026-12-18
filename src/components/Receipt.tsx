@@ -20,6 +20,7 @@ export interface ReceiptData {
   electricity_bill: number;
   house_rent: number;
   previous_due: number;
+  discount?: number | string | null;
   total: number;
   amount_paid: number;
   due: number;
@@ -105,6 +106,8 @@ export const Receipt = forwardRef<HTMLDivElement, Props>(({ data, tenantName, ad
           {row("বাড়ি ভাড়া", takaBn(data.house_rent))}
           {row("বিদ্যুৎ বিল", takaBn(data.electricity_bill))}
           {row("পূর্বের বকেয়া", takaBn(data.previous_due))}
+          {Number(data.discount ?? 0) > 0 &&
+            row("পূর্বের অতিরিক্ত পরিশোধ (সমন্বয়)", `- ${takaBn(data.discount)}`)}
         </tbody>
       </table>
 
